@@ -186,6 +186,19 @@ dt.preferences.register("immich", "immich_debug_logging", "bool",
 
 log.log_level(DEFAULT_LOG_LEVEL)
 
+dt.preferences.register("immich", "immich_lua_root", "directory",
+  _("immich: Lua module install prefix"),
+  _("Folder containing share/lua/<version> and lib/lua/<version> with luasocket, luasec and lua-cjson, e.g. ~/.luarocks. Restart darktable after changing it."),
+  "")
+
+local lua_root = dt.preferences.read("immich", "immich_lua_root", "directory")
+if lua_root ~= nil and lua_root ~= "" then
+  local lib_ext = package.config:sub(1, 1) == "\\" and "dll" or "so"
+  local share_dir = lua_root .. "/share/lua/" .. lua_version
+  local lib_dir = lua_root .. "/lib/lua/" .. lua_version
+  package.path = share_dir .. "/?.lua;" .. share_dir .. "/?/init.lua;" .. package.path
+  package.cpath = lib_dir .. "/?." .. lib_ext .. ";" .. package.cpath
+end
 
 
 -- Load optional deps defensively so a missing one yields an actionable message.

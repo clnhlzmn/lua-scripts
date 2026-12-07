@@ -899,6 +899,7 @@ local function finalize(storage,image_table,extra_data)
   if extra_data.error ~= nil then
     log.msg(log.debug, "finalizing with error: " .. tostring(extra_data.error))
     log.msg(log.error, extra_data.error)
+    dt.print(extra_data.error)
   end
   restore_log_level(extra_data.log_level)
 end
